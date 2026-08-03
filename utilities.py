@@ -135,7 +135,7 @@ def Sign(n):
         if n < 0:
             return '-'
         return '+'
-    except:
+    except Exception:
         return '+'
 
 
@@ -224,7 +224,7 @@ def F(f, var, n=nan, r=4, is_round=False):
         if is_round:
             return round(f(*var), r)
         return f(*var)
-    except:
+    except Exception:
         return n
 
 
