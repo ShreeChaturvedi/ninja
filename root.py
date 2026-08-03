@@ -19,6 +19,8 @@ def Secant(f, x, r, tol=TOL, cycles=CYCLES, step=STEP):
     fx0, fx1 = F(f, [x0]), F(f, [x1])
     if isnan(fx0) or isnan(fx1):
         return nan
+    if fx0 == fx1:
+        return nan
     x2 = x0 - (x1 - x0) * fx0 / (fx1 - fx0)
     for i in range(cycles):
         x0, x1 = x1, x2
