@@ -707,5 +707,5 @@ def D(exp):
 def Dn(f, x, prec=1e-15):
     try:
         return (f(x + prec) - f(x - prec)) / prec
-    except:
+    except Exception:
         return 'Undefined'
