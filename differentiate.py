@@ -705,7 +705,8 @@ def D(exp):
 
 
 def Dn(f, x, prec=1e-15):
+    """Central-difference numerical derivative: (f(x+h)-f(x-h))/(2h)."""
     try:
-        return (f(x + prec) - f(x - prec)) / prec
+        return (f(x + prec) - f(x - prec)) / (2 * prec)
     except Exception:
         return 'Undefined'
