@@ -4,13 +4,13 @@ ninja aims to be a flexible and lightweight computer algebra system written pure
 ## Capabilities
 ### Numbers:
 - Check if an integer, n, is prime.<br>`Usage: PrimeQ(n: int)`
-- Check if an integer, n, is a palindrome.<br>`Usage: PalindromeQ(n: float)`
-- Check if an integer, n, is an armstrong.<br>`Usage: NarcissisticQ(n: int)`
+- Check if an integer, n, is a palindrome.<br>`Usage: PalindromeQ(n: int)`
+- Check if an integer, n, is an Armstrong number.<br>`Usage: NarcissisticQ(n: int)`
 - Check if an integer, n, is a perfect square.<br>`Usage: PerfectSquare(n: int)`
 - Check if an integer, n, is a perfect cube.<br>`Usage: PerfectCube(n: int)`
 - Check if an integer, n, is a perfect number.<br>`Usage: PerfectQ(n: int)`
 - Check if an integer, n, is a deficient number.<br>`Usage: DeficientQ(n: int)`
-- Check if an integer, n, is a abundant number.<br>`Usage: AbundantQ(n: int)`
+- Check if an integer, n, is an abundant number.<br>`Usage: AbundantQ(n: int)`
 - Return the n<sup>th</sup> prime number.<br>`Usage: Prime(n: int)`
 - Return the n<sup>th</sup> tribonacci number with starting values `a` and `b`.<br>`Usage: Tribonacci(n: int, a: int, b: int)`
 - Return the n<sup>th</sup> fibonacci number.<br>`Usage: Fibonacci(n: int)`
@@ -38,7 +38,7 @@ ninja aims to be a flexible and lightweight computer algebra system written pure
 - Plot a list of several 2D functions, fs, in the range x0 < x < x1, with a precision of prec.<br>`Usage: Plot(fs, x0, x1, prec=10001)`
 - Plot a 3D function, f, in the range x0 < x < x1 and y0 < y < y1, with a precision of prec and mode of either default, math, science, engineering, geoland, or geowater.<br>`Usage: Plot3D(f, x0, x1, y0, y1, mode='default', prec=101)`
 - Plot a 2D quiver or vector plot of n by n vectors of a vector function f in the range x0 < x < x1 and y0 < y < y1. f should take in an x and y and return the vector components x and y at the point.<br>`Usage: PlotQuiver(f, x0, x1, y0, y1, n=21)`
-- Plot a 3D quiver or vector plot of n by n by n vectors of a vector function f in the range x0 < x < x1, y0 < y < y1, and z0 < z < z1 with any of the same modes mentioned in plotting functions. f should take in an x, y, and z and return the vector components x, y, and z at the point.<br>`Usage: PlotQuiver3D(f, x0, x1, y0, y1, z0, z1, n=11, mode='')
+- Plot a 3D quiver or vector plot of n by n by n vectors of a vector function f in the range x0 < x < x1, y0 < y < y1, and z0 < z < z1 with any of the same modes mentioned in plotting functions. f should take in an x, y, and z and return the vector components x, y, and z at the point.<br>`Usage: PlotQuiver3D(f, x0, x1, y0, y1, z0, z1, n=11, mode='')`
 - Plot a 2D scatter plot of data, a list of a tuple of an x coordinate, a y coordinate, and the point's name.<br>`Usage: PlotScatter(data)`
 - Plot a 3D scatter plot of data, a list of a tuple of an x coordinate, a y coordinate, a z coordinate, and the point's name.<br>`Usage: PlotScatter3D(data)`
 - Bar charts.<br>`Usage: PlotBar(data)`
