@@ -243,3 +243,37 @@ def Primes(n: int):
                 prime[i] = False
         p += 1
     return [i for i in range(2, n + 1) if prime[i]]
+
+
+def GCD(a: int, b: int) -> int:
+    """Greatest common divisor via Euclidean algorithm."""
+    a, b = abs(int(a)), abs(int(b))
+    while b:
+        a, b = b, a % b
+    return a
+
+
+def LCM(a: int, b: int) -> int:
+    """Least common multiple. Returns 0 if either argument is 0."""
+    a, b = int(a), int(b)
+    if a == 0 or b == 0:
+        return 0
+    return abs(a // GCD(a, b) * b)
+
+
+def Factors(n: int):
+    """Return sorted positive factors of n (absolute value)."""
+    n = abs(int(n))
+    if n == 0:
+        return []
+    small, large = [], []
+    i = 1
+    while i * i <= n:
+        if n % i == 0:
+            small.append(i)
+            if i * i != n:
+                large.append(n // i)
+        i += 1
+    return small + large[::-1]
+
+
