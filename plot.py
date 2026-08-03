@@ -35,7 +35,7 @@ def PlotQuiver(f, x0, x1, y0, y1, n=21):
         vs.append(v)
     xs, ys = np.meshgrid(xs, ys)
     fig = create_quiver(xs, ys, us, vs, scaleratio=1, name='vector')
-    fig.add_trace(go.Scatter(x=centers[0], y=centers[0], mode='markers', name='null point'))
+    fig.add_trace(go.Scatter(x=centers[0], y=centers[1], mode='markers', name='null point'))
     fig.show()
 
 
