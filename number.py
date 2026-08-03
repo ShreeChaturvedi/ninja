@@ -189,8 +189,12 @@ def Visualise(n: int):
 
 
 def PrimeQ(n: int):
+    """Return True if n is prime."""
+    n = int(n)
     if n < 2:
         return False
+    if n in (2, 3):
+        return True
     if n % 2 == 0 or n % 3 == 0:
         return False
     i = 5
