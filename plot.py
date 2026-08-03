@@ -105,4 +105,4 @@ def PlotQuiver3D(f, x0, x1, y0, y1, z0, z1, n=11, mode=''):
     fig.add_trace(go.Cone(x=xv, y=yv, z=zv, u=uv, v=vv, w=wv, name='vector', colorscale=colormap.get(mode, 'plasma')))
     fig.add_trace(go.Scatter3d(x=centres[0], y=centres[1], z=centres[2], mode='markers', name='null point'))
     fig.show()
-    
+
