@@ -33,13 +33,45 @@ def Roman(n: int):
     return result
 
 
-def Base(n: int, b: int, b0=10):
-    n = int(n, b0)
+def Base(n: "str | int", b: int, b0: int = 10):
+    """Convert *n* from base *b0* to base *b*.
+
+    *n* may be an ``int`` (interpreted in base 10 regardless of *b0* when already
+    an int) or a ``str`` whose digits are valid in base *b0*.
+    Returns ``'0'`` when the value is zero. Raises ``ValueError`` for invalid
+    digits or unsupported bases.
+    """
+    if b < 2:
+        raise ValueError(f"target base must be >= 2, got {b}")
+    if b0 < 2:
+        raise ValueError(f"source base must be >= 2, got {b0}")
+
+    if isinstance(n, int):
+        value = n
+    elif isinstance(n, str):
+        s = n.strip()
+        if not s:
+            raise ValueError("empty digit string")
+        # Validate digits against source base before int() for clearer errors
+        digits = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+        allowed = set(digits[:b0])
+        for ch in s.lstrip("+-").upper():
+            if ch not in allowed:
+                raise ValueError(f"invalid digit {ch!r} for base {b0}")
+        value = int(s, b0)
+    else:
+        raise TypeError(f"n must be str or int, got {type(n).__name__}")
+
+    if value == 0:
+        return "0"
+    if value < 0:
+        raise ValueError("Base() does not support negative values")
+
     num_rep = {10: 'A', 11: 'B', 12: 'C', 13: 'D', 14: 'E', 15: 'F', 16: 'G', 17: 'H', 18: 'I', 19: 'J', 20: 'K',
                21: 'L', 22: 'M', 23: 'N', 24: 'O', 25: 'P', 26: 'Q', 27: 'R', 28: 'S', 29: 'T', 30: 'U', 31: 'V',
                32: 'W', 33: 'X', 34: 'Y', 35: 'Z'}
     st_num = ''
-    c = n
+    c = value
     while c != 0:
         rem = c % b
         if 36 > rem > 9:
