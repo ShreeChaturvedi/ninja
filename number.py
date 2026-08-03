@@ -166,6 +166,10 @@ def Tally(n: int):
 
 
 def NarcissisticQ(n: int):
+    """Return True if n is a narcissistic (Armstrong) number. Non-positive n is False."""
+    n = int(n)
+    if n <= 0:
+        return False
     n_ = n
     length = floor(log10(n)) + 1
     s = 0
@@ -239,7 +243,15 @@ def Prime(n: int):
 
 
 def Primes(n: int):
-    prime = [True in range(n + 1)]
+    """Return all primes in (0, n] using the Sieve of Eratosthenes.
+
+    For n < 2 the result is an empty list.
+    """
+    n = int(n)
+    if n < 2:
+        return []
+    prime = [True] * (n + 1)
+    prime[0] = prime[1] = False
     p = 2
     while p * p <= n:
         if prime[p]:
